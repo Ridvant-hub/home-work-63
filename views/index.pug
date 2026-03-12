@@ -1,0 +1,90 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title= title
+    link(rel="icon" type="image/svg+xml", href="/favicon.svg")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    style.
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 2rem;
+      }
+      .theme-light {
+        background: #f5f5f5;
+        color: #222;
+      }
+      .theme-dark {
+        background: #111827;
+        color: #e5e7eb;
+      }
+      .card {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 2rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+      select, button {
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid #d1d5db;
+        font-size: 1rem;
+      }
+      button {
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        border-color: transparent;
+        margin-top: 0.5rem;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .routes {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+      }
+  body(class=`theme-${theme}`)
+    .card
+      h1 Pug page with favicon & theme
+      p Current theme: 
+        strong= theme
+
+      form(id="theme-form")
+        label(for="theme") Choose theme:
+        select(name="theme" id="theme")
+          option(value="light" selected=theme === 'light') light
+          option(value="dark" selected=theme === 'dark') dark
+        br
+        button(type="submit") Save theme (cookie)
+
+      .routes
+        p
+          | Also see EJS version at 
+          a(href="/ejs") /ejs
+
+      script.
+        document.getElementById('theme-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const theme = document.getElementById('theme').value;
+          const res = await fetch('/theme', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ theme })
+          });
+          if (res.ok) {
+            window.location.reload();
+          }
+        });
+
